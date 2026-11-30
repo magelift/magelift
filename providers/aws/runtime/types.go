@@ -18,7 +18,7 @@ const (
 	searchProxyPort = 8081
 	// DefaultSearchProxyImage signs Magento OpenSearch requests to AOSS.
 	// Provisioned domains do not use it; Magento talks HTTPS:443 in-VPC.
-	DefaultSearchProxyImage = "public.ecr.aws/aws-observability/aws-sigv4-proxy:1.11.1@sha256:34bbec3cb98403d3e040ec1dadb53bb02285f70d2f0ead2d16435fd30980abaa"
+	DefaultSearchProxyImage = "public.ecr.aws/aws-observability/aws-sigv4-proxy:1.13.1@sha256:d9e62d98e8a1fc8ba8859f491a5792f9134c453a38cc4f529145149eb255bfb9"
 )
 
 var imageDigest = regexp.MustCompile(`^[^\s@]+@sha256:[a-f0-9]{64}$`)

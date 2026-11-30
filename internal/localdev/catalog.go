@@ -25,12 +25,13 @@ const (
 	localValkey81Image    = "valkey/valkey:8.1"
 	localValkey9Image     = "valkey/valkey:9"
 	localOpenSearch2Image = "opensearchproject/opensearch:2"
-	localOpenSearch3Image = "opensearchproject/opensearch:3.9.0"
+	localOpenSearch3Image = "opensearchproject/opensearch:3.10.1"
 	localRabbitMQ43Image  = "rabbitmq:4.3-management"
 	localRedis72Image     = "redis:7.2"
-	localArtemis238Image  = "apache/activemq-artemis:2.38.0-alpine"
-	localVarnish8Image    = "varnish:8"
-	localMailpitImage     = "axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e"
+	// Existing Artemis volumes have launchers that refer to /opt/activemq-artemis.
+	localArtemisImage  = "apache/activemq-artemis:2.44.0-alpine@sha256:1bce124d2324faeb1253e2db4bb68d64decf46412ecfd8d9ef46c08b1b4af5b4"
+	localVarnish8Image = "varnish:8"
+	localMailpitImage  = "axllent/mailpit:v1.34.0@sha256:23a2ef85bc50853ab3093645d1d64679afd8887e89da5e48a88940c172591a4e"
 )
 
 var localPHPSettingName = regexp.MustCompile(`^[a-z][a-z0-9_.-]*$`)
@@ -131,7 +132,7 @@ func defaultServices() localReleaseRow {
 		Database:  databaseRows(localServiceRow{Family: "mysql", Version: "8.4", Image: localMySQL84Image}, localServiceRow{Family: "mariadb", Version: "11.8", Image: localMariaDB118Image}),
 		Cache:     cacheRows(localServiceRow{Family: "valkey", Version: "9", Image: localValkey9Image}, localServiceRow{Family: "redis", Version: "7.2", Image: localRedis72Image}),
 		Search:    searchRows(localServiceRow{Family: "opensearch", Version: "3", Image: localOpenSearch3Image}),
-		Queue:     queueRows(localServiceRow{Family: "rabbitmq", Version: "4.3", Image: localRabbitMQ43Image}, localServiceRow{Family: "artemis", Version: "2", Image: localArtemis238Image}),
+		Queue:     queueRows(localServiceRow{Family: "rabbitmq", Version: "4.3", Image: localRabbitMQ43Image}, localServiceRow{Family: "artemis", Version: "2", Image: localArtemisImage}),
 		WebServer: webServerRows(localServiceRow{Family: "nginx", Version: "1.30"}),
 		WebCache:  webCacheRows(localServiceRow{Family: "none"}, localServiceRow{Family: "varnish", Version: "8", Image: localVarnish8Image}),
 	}

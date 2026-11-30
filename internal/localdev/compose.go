@@ -47,7 +47,7 @@ const ComposeTemplate = `services:
 
   search:
     profiles: ["search"]
-    image: ${MAGELIFT_LOCAL_SEARCH_IMAGE:-opensearchproject/opensearch:3.9.0}
+    image: ${MAGELIFT_LOCAL_SEARCH_IMAGE:-opensearchproject/opensearch:3.10.1}
     environment:
       discovery.type: single-node
       DISABLE_SECURITY_PLUGIN: "true"

@@ -304,7 +304,7 @@ func TestECSArtemisDoesNotProvisionRabbitStorage(t *testing.T) {
 	}
 	tasks := m.resourcesOf("aws:ecs/taskDefinition:TaskDefinition")
 	data, _ := json.Marshal(tasks[0].Inputs.Mappable())
-	if !strings.Contains(string(data), "apache/activemq-artemis") || strings.Contains(string(data), "RABBITMQ_NODENAME") {
+	if !strings.Contains(string(data), "apache/artemis:2.57.0-alpine@sha256:") || strings.Contains(string(data), "RABBITMQ_NODENAME") {
 		t.Fatalf("task: %s", data)
 	}
 }

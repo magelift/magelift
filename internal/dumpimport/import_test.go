@@ -80,7 +80,7 @@ func requireLocalMySQL(t *testing.T) dumpimport.Options {
 	// Publish an ephemeral host port so a host `mysql` client (when present) can connect.
 	compose := `services:
   database:
-    image: mysql:8.4@sha256:c592c15aaf4a1961e15d82eb31ea5987dda862d1c4b1e93424438c0e91dc1f8d
+    image: mysql:8.4@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00
     environment:
       MYSQL_DATABASE: magento
       MYSQL_USER: magento

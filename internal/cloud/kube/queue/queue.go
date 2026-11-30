@@ -23,7 +23,7 @@ const (
 	EPMDPort       = 4369
 	InterNodePort  = 25672
 	ManagementPort = 15672
-	DefaultImage   = "rabbitmq:4.3-management-alpine@sha256:1528a88eebf2bc4d0ab7e9d5d9bc542e9bdf5e1b105e65848fcf8de5c2186528"
+	DefaultImage   = "rabbitmq:4.3-management-alpine@sha256:92d5e539a2f376b0c4ba13d03ec52c1e22a9df1a98be3739ccfb452ac83a4ede"
 )
 
 type Args struct {

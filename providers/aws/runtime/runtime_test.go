@@ -684,7 +684,7 @@ func TestFrontendPortSelectsIntegratedVarnishBoundary(t *testing.T) {
 	}
 }
 
-const testSearchProxyImage = "public.ecr.aws/aws-observability/aws-sigv4-proxy:1.11.1@sha256:34bbec3cb98403d3e040ec1dadb53bb02285f70d2f0ead2d16435fd30980abaa"
+const testSearchProxyImage = "public.ecr.aws/aws-observability/aws-sigv4-proxy:1.13.1@sha256:d9e62d98e8a1fc8ba8859f491a5792f9134c453a38cc4f529145149eb255bfb9"
 
 func TestRuntimeContainerGraphInteractions(t *testing.T) {
 	t.Parallel()

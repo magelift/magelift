@@ -39,8 +39,8 @@ const (
 	ecsBrokerCPU       = "512"
 	ecsBrokerMemoryMiB = "1024"
 	amqpPort           = 5672
-	rabbitImage        = "docker.io/library/rabbitmq:4.3-management-alpine@sha256:1528a88eebf2bc4d0ab7e9d5d9bc542e9bdf5e1b105e65848fcf8de5c2186528"
-	artemisImage       = "docker.io/apache/activemq-artemis:2.39.0-alpine"
+	rabbitImage        = "docker.io/library/rabbitmq:4.3-management-alpine@sha256:92d5e539a2f376b0c4ba13d03ec52c1e22a9df1a98be3739ccfb452ac83a4ede"
+	artemisImage       = "docker.io/apache/artemis:2.57.0-alpine@sha256:fb886e019eea08d40e90dab904259a4d226745f6c407af2d7c406e92d809e1c1"
 )
 
 var versionPattern = regexp.MustCompile(`^[0-9]+\.[0-9]+(?:\.[0-9]+)?$`)

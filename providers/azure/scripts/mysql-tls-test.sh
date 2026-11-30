@@ -42,7 +42,7 @@ PHP
 docker network create "$network" >/dev/null
 docker run -d --name "$server" --network "$network" --network-alias mysql-tls --network-alias wrong-host \
   -e MYSQL_ROOT_PASSWORD=integration-root-password -e MYSQL_DATABASE=magento -e MYSQL_USER=magento -e MYSQL_PASSWORD=integration-password \
-  -v "$work:/tls:ro" mysql:8.4.10 --require_secure_transport=ON --ssl-ca=/tls/ca.crt --ssl-cert=/tls/server.crt --ssl-key=/tls/server.key >/dev/null
+  -v "$work:/tls:ro" mysql:8.4.13@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 --require_secure_transport=ON --ssl-ca=/tls/ca.crt --ssl-cert=/tls/server.crt --ssl-key=/tls/server.key >/dev/null
 for i in $(seq 1 90); do
   if docker exec "$server" mysqladmin ping -h127.0.0.1 --ssl-mode=REQUIRED -uroot -pintegration-root-password --silent >/dev/null 2>&1; then break; fi
   if [[ "$i" == 90 ]]; then docker logs "$server" >&2; exit 1; fi

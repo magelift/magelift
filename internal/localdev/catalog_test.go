@@ -61,7 +61,7 @@ func TestPlanSupportsArtemisNginxAndVarnishContracts(t *testing.T) {
 	}
 	compose := ComposeTemplateFor(plan)
 	for _, value := range []string{
-		"apache/activemq-artemis:2.38.0-alpine",
+		"apache/activemq-artemis:2.44.0-alpine",
 		"MAGENTO_DC_QUEUE__DEFAULT_CONNECTION: \"stomp\"",
 		"MAGENTO_DC_QUEUE__STOMP__PORT: \"61613\"",
 		"varnish:8",
