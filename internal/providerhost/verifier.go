@@ -19,20 +19,19 @@ const (
 	// VerifierVersion pins the Cosign release bootstrapped into the
 	// cache. ROTATION: keep in sync with COSIGN_VERSION plus COSIGN_PIN
 	// in website/public/install.sh (same release, same checksums).
-	VerifierVersion = "v3.1.4"
+	VerifierVersion = "v3.1.6"
 	verifierBaseURL = "https://github.com/sigstore/cosign/releases/download"
-	// Cosign v3.1.4 linux/amd64 is 145688404 bytes; windows/amd64 is
-	// 191066624. 128MiB rejected every pinned platform.
+	// The largest pinned Cosign binary is 192786944 bytes (Windows amd64).
 	maxVerifierBytes = 256 << 20
 	verifierTimeout  = 5 * time.Minute
 )
 
 var verifierPins = map[string]string{
-	"linux/amd64":   "424e2c97d0b45fd7a6b608a87f090f35633f4c23ece5f092d48bba11aaf4bbfa",
-	"linux/arm64":   "ade83b7aac62e131cacfe96d958948b2150cc9efec46a570a2649b8e27dedad2",
-	"darwin/amd64":  "9d1e4abe2b6be279ed0d2ff706fde1ccd738747c834e3e6d44039c238867334f",
-	"darwin/arm64":  "9f9b8cd557cf2e5b3df3373a00baa005a86b02391e3e06dd0ce37b3a1533d3a4",
-	"windows/amd64": "cbe953787074611f1334cbf37dc1cf953995bb8c45398eb4fc7bb781d29c1f2a",
+	"linux/amd64":   "318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6",
+	"linux/arm64":   "bbb2ebc765f483cf9fac42da8763dddc2b55b350ee12ea0c44a520a6d6d52334",
+	"darwin/amd64":  "a91eebd5824c1d40a2f3fb730a65f470ec0acf99e5c63dc7b79c322eeb9b5549",
+	"darwin/arm64":  "0ce6045c42e9f21427b3a8b70d54b130ca35cdd88a38358cc303fc6fec7366ba",
+	"windows/amd64": "0a5abb35f16b18266d6f3991cb69f8933c4449c1eafb475ae57bde554b273ddf",
 	// No windows/arm64 Cosign build is published; that platform fails
 	// closed with "no verifier pin" until Sigstore ships one.
 }

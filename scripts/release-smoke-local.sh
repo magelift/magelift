@@ -12,8 +12,8 @@ source "$ROOT/scripts/go-memlimit.sh"
 magelift_apply_go_memlimit
 
 printf '+ goreleaser check (both configs)\n'
-go run github.com/goreleaser/goreleaser/v2@v2.20.2 check -f .goreleaser.yaml
-go run github.com/goreleaser/goreleaser/v2@v2.20.2 check -f .goreleaser.dialproof.yaml
+go run github.com/goreleaser/goreleaser/v2@v2.20.3 check -f .goreleaser.yaml
+go run github.com/goreleaser/goreleaser/v2@v2.20.3 check -f .goreleaser.dialproof.yaml
 
 # The dialproof config is the slim linux/amd64 shape; the full matrix
 # belongs on CI.
@@ -25,7 +25,7 @@ trap 'rm -rf "$WORK"' EXIT
 export MAGELIFT_RELEASE_SMOKE_DIST="$WORK/dist"
 SMOKE_DIST="$MAGELIFT_RELEASE_SMOKE_DIST"
 { printf "dist: '%s'\n" "${SMOKE_DIST//\'/\'\'}"; cat .goreleaser.dialproof.yaml; } > "$WORK/goreleaser.yaml"
-go run github.com/goreleaser/goreleaser/v2@v2.20.2 release --snapshot --clean --parallelism 1 \
+go run github.com/goreleaser/goreleaser/v2@v2.20.3 release --snapshot --clean --parallelism 1 \
 	-f "$WORK/goreleaser.yaml" --skip=publish,sign,sbom
 
 cli_archive="$(find "$SMOKE_DIST" -maxdepth 1 -type f -name 'magelift_*.tar.gz' -o -maxdepth 1 -type f -name 'magelift_*.zip' | head -1 || true)"

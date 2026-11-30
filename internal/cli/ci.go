@@ -19,14 +19,14 @@ var setupPulumiScript string
 
 const checkoutAction = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1"
 const setupDockerAction = "docker/setup-docker-action@3f1ab1ab0e29231562e4db4ca600c1a49653bac6 # v5.7.0"
-const dockerEngineRelease = "v29.10.0"
+const dockerEngineRelease = "v29.10.1"
 const setupBuildxAction = "docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1"
 const dockerLoginAction = "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0"
-const configureAWSAction = "aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0"
+const configureAWSAction = "aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1"
 const gcpAuthAction = "google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3"
 const gcpSetupAction = "google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1"
-const cosignInstallerAction = "sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3"
-const cosignRelease = "v3.1.4"
+const cosignInstallerAction = "sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4"
+const cosignRelease = "v3.1.6"
 
 var releaseVersionPattern = regexp.MustCompile(`^v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?$`)
 
@@ -238,7 +238,7 @@ func renderWorkflow(configFile, version string, environments []string, generator
 	workflow.WriteString("      - name: Verify source identity\n        env:\n          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}\n        run: |\n          set -eu\n          printf '%s' \"$SOURCE_SHA\" | grep -Eq '^[a-f0-9]{40}$'\n          test \"$(git -C shop rev-parse HEAD)\" = \"$SOURCE_SHA\"\n          test -f shop/composer.lock\n          test ! -L shop/composer.lock\n")
 
 	workflow.WriteString("      - uses: " + setupDockerAction + "\n        with:\n          version: " + dockerEngineRelease + "\n")
-	workflow.WriteString("      - uses: " + setupBuildxAction + "\n        with:\n          version: v0.39.0\n          driver-opts: image=moby/buildkit:v0.35.0\n      - uses: " + cosignInstallerAction + "\n        with:\n          cosign-release: " + cosignRelease + "\n")
+	workflow.WriteString("      - uses: " + setupBuildxAction + "\n        with:\n          version: v0.39.1\n          driver-opts: image=moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c\n      - uses: " + cosignInstallerAction + "\n        with:\n          cosign-release: " + cosignRelease + "\n")
 	writeVerifiedInstall(&workflow, version, false)
 	generator.WriteBuildAuth(&workflow)
 	writeRegistryBuildAuth(&workflow, targetConfig.Target.Provider)

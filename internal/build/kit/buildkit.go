@@ -23,7 +23,7 @@ import (
 const maxMetadataBytes = 4 << 20
 
 // Pin the scanner so release builds use the same version.
-const sbomGeneratorImage = "docker.io/docker/buildkit-syft-scanner:stable-1@sha256:ae4f3b554449e7e25548e7d8ccc029d17357348e30c6e3df01b92bc93654d6a9"
+const sbomGeneratorImage = "docker.io/docker/buildkit-syft-scanner:stable-1@sha256:873a7458c3c8ac8e32c7b796c10e1600b07b963d2aa000a72a2d97aaaa2d6315"
 
 var digestPattern = regexp.MustCompile(`^sha256:[a-f0-9]{64}$`)
 var revisionPattern = regexp.MustCompile(`^(?:[a-f0-9]{40}|[a-f0-9]{64})$`)

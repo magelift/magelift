@@ -19,7 +19,7 @@ set -eu
 
 REPO="magelift/magelift"
 BIN="magelift"
-COSIGN_VERSION="${MAGELIFT_COSIGN_VERSION:-v3.1.4}"
+COSIGN_VERSION="${MAGELIFT_COSIGN_VERSION:-v3.1.6}"
 
 fail() {
   printf 'install: %s\n' "$1" >&2
@@ -66,10 +66,10 @@ if [ "${MAGELIFT_COSIGN_PIN:-}" ]; then
   COSIGN_PIN="$MAGELIFT_COSIGN_PIN"
 else
   case "$OS/$ARCH" in
-  linux/amd64) COSIGN_PIN="424e2c97d0b45fd7a6b608a87f090f35633f4c23ece5f092d48bba11aaf4bbfa" ;;
-  linux/arm64) COSIGN_PIN="ade83b7aac62e131cacfe96d958948b2150cc9efec46a570a2649b8e27dedad2" ;;
-  darwin/amd64) COSIGN_PIN="9d1e4abe2b6be279ed0d2ff706fde1ccd738747c834e3e6d44039c238867334f" ;;
-  darwin/arm64) COSIGN_PIN="9f9b8cd557cf2e5b3df3373a00baa005a86b02391e3e06dd0ce37b3a1533d3a4" ;;
+  linux/amd64) COSIGN_PIN="318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6" ;;
+  linux/arm64) COSIGN_PIN="bbb2ebc765f483cf9fac42da8763dddc2b55b350ee12ea0c44a520a6d6d52334" ;;
+  darwin/amd64) COSIGN_PIN="a91eebd5824c1d40a2f3fb730a65f470ec0acf99e5c63dc7b79c322eeb9b5549" ;;
+  darwin/arm64) COSIGN_PIN="0ce6045c42e9f21427b3a8b70d54b130ca35cdd88a38358cc303fc6fec7366ba" ;;
   *) fail "unsupported platform '$OS/$ARCH' for the cosign bootstrap" ;;
   esac
 fi
