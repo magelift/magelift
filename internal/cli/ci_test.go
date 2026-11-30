@@ -77,7 +77,7 @@ func TestCIWorkflowFixturesMatchTheRenderer(t *testing.T) {
 					}
 					rest = rest[:next]
 				}
-				for _, required := range []string{"Install Pulumi CLI", "version=v3.277.0", "sha256sum --check -", "x86_64)", "aarch64|arm64)", "pulumi/pulumi"} {
+				for _, required := range []string{"Install Pulumi CLI", "version=v3.278.0", "sha256sum --check -", "x86_64)", "aarch64|arm64)", "pulumi/pulumi"} {
 					if !strings.Contains(rest, required) {
 						t.Fatalf("job %s missing %s", job, required)
 					}

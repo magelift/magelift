@@ -279,10 +279,10 @@ jobs:
       - name: Install Pulumi CLI
         run: |
           set -eu
-          version=v3.277.0
+          version=v3.278.0
           case "$(uname -m)" in
-            x86_64) arch=x64; checksum=1e38f0fb69a14a326cf3acfaf975770e8de5d0771042f26292f0013d237b8393 ;;
-            aarch64|arm64) arch=arm64; checksum=b9c2708bd13ffdcba79f555a0532893a9b5a44efca8e225d171b8f7b605b16ce ;;
+            x86_64) arch=x64; checksum=bc1b25c6ae82793ba1f0b890b2a6c0d380652694e42e8a2556736071eda9f583 ;;
+            aarch64|arm64) arch=arm64; checksum=35de8596e629caf1556ac7560cdbd5b09a07a096dda0e0dd035d09bb5a3287cb ;;
             *) echo "Unsupported Linux architecture: $(uname -m)" >&2; exit 1 ;;
           esac
           install_dir="$(mktemp -d "$RUNNER_TEMP/magelift-pulumi.XXXXXX")"
@@ -427,10 +427,10 @@ jobs:
       - name: Install Pulumi CLI
         run: |
           set -eu
-          version=v3.277.0
+          version=v3.278.0
           case "$(uname -m)" in
-            x86_64) arch=x64; checksum=1e38f0fb69a14a326cf3acfaf975770e8de5d0771042f26292f0013d237b8393 ;;
-            aarch64|arm64) arch=arm64; checksum=b9c2708bd13ffdcba79f555a0532893a9b5a44efca8e225d171b8f7b605b16ce ;;
+            x86_64) arch=x64; checksum=bc1b25c6ae82793ba1f0b890b2a6c0d380652694e42e8a2556736071eda9f583 ;;
+            aarch64|arm64) arch=arm64; checksum=35de8596e629caf1556ac7560cdbd5b09a07a096dda0e0dd035d09bb5a3287cb ;;
             *) echo "Unsupported Linux architecture: $(uname -m)" >&2; exit 1 ;;
           esac
           install_dir="$(mktemp -d "$RUNNER_TEMP/magelift-pulumi.XXXXXX")"
@@ -556,10 +556,10 @@ jobs:
       - name: Install Pulumi CLI
         run: |
           set -eu
-          version=v3.277.0
+          version=v3.278.0
           case "$(uname -m)" in
-            x86_64) arch=x64; checksum=1e38f0fb69a14a326cf3acfaf975770e8de5d0771042f26292f0013d237b8393 ;;
-            aarch64|arm64) arch=arm64; checksum=b9c2708bd13ffdcba79f555a0532893a9b5a44efca8e225d171b8f7b605b16ce ;;
+            x86_64) arch=x64; checksum=bc1b25c6ae82793ba1f0b890b2a6c0d380652694e42e8a2556736071eda9f583 ;;
+            aarch64|arm64) arch=arm64; checksum=35de8596e629caf1556ac7560cdbd5b09a07a096dda0e0dd035d09bb5a3287cb ;;
             *) echo "Unsupported Linux architecture: $(uname -m)" >&2; exit 1 ;;
           esac
           install_dir="$(mktemp -d "$RUNNER_TEMP/magelift-pulumi.XXXXXX")"
@@ -673,10 +673,10 @@ jobs:
       - name: Install Pulumi CLI
         run: |
           set -eu
-          version=v3.277.0
+          version=v3.278.0
           case "$(uname -m)" in
-            x86_64) arch=x64; checksum=1e38f0fb69a14a326cf3acfaf975770e8de5d0771042f26292f0013d237b8393 ;;
-            aarch64|arm64) arch=arm64; checksum=b9c2708bd13ffdcba79f555a0532893a9b5a44efca8e225d171b8f7b605b16ce ;;
+            x86_64) arch=x64; checksum=bc1b25c6ae82793ba1f0b890b2a6c0d380652694e42e8a2556736071eda9f583 ;;
+            aarch64|arm64) arch=arm64; checksum=35de8596e629caf1556ac7560cdbd5b09a07a096dda0e0dd035d09bb5a3287cb ;;
             *) echo "Unsupported Linux architecture: $(uname -m)" >&2; exit 1 ;;
           esac
           install_dir="$(mktemp -d "$RUNNER_TEMP/magelift-pulumi.XXXXXX")"
