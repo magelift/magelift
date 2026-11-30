@@ -110,7 +110,7 @@ image-test: ## Build and inspect the local PHP runtime image
 	docker buildx bake php-nginx --load
 	test "$$(docker run --rm magelift/php-nginx:local id -u)" = 10001
 	docker run --rm magelift/php-nginx:local php-fpm --test
-	test "$$(docker run --rm --entrypoint nginx magelift/php-nginx:local -v 2>&1)" = "nginx version: nginx/1.30.7"
+	test "$$(docker run --rm --entrypoint nginx magelift/php-nginx:local -v 2>&1)" = "nginx version: nginx/1.30.8"
 	docker run --rm --entrypoint nginx magelift/php-nginx:local -t -c /etc/nginx/nginx.conf
 	docker run --rm --entrypoint nginx magelift/php-nginx:local -T -c /etc/nginx/nginx.conf | grep -q "location /media/"
 	for prefix in customer downloadable import custom_options; do docker run --rm --entrypoint nginx magelift/php-nginx:local -T -c /etc/nginx/nginx.conf | grep -q "location ^~ /media/$$prefix/" || exit 1; done

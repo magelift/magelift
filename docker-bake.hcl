@@ -24,9 +24,9 @@ target "php-nginx-supported" {
   ]
   matrix = {
     php = [
-      { branch = "8.3", base = "docker.io/library/php:8.3.37-fpm-trixie@sha256:a216054d3de38bc1e45704ef75402a6c43b659ef84f6adc0fa494b2233c195e0" },
-      { branch = "8.4", base = "docker.io/library/php:8.4.28-fpm-trixie@sha256:9185c66c60705ef5775fc2f9f92bcda1a3645b3d195abaccecc37485c28eded8" },
-      { branch = "8.5", base = "docker.io/library/php:8.5.13-fpm-trixie@sha256:52ba6f178d0a08f348578b03595661b7ff13defafacf4c823d045f2ecba8db8f" },
+      { branch = "8.3", base = "docker.io/library/php:8.3.37-fpm-trixie@sha256:f4156d29d5d5926242b563ae311a493b2718154d3030335564a3078638a9793c" },
+      { branch = "8.4", base = "docker.io/library/php:8.4.28-fpm-trixie@sha256:89598ce2b089ebe8dd3772f7188a2d47300145fbcea6578de2db96c8e8f026bb" },
+      { branch = "8.5", base = "docker.io/library/php:8.5.13-fpm-trixie@sha256:d553ecd923f2c205b416b0823015d9dc1553ac6f45cc9eda534eccb5fa7fd1d9" },
     ]
   }
   name = "php-nginx-${replace(php.branch, ".", "-")}"
@@ -46,9 +46,9 @@ target "php-builder-supported" {
   ]
   matrix = {
     php = [
-      { branch = "8.3", base = "docker.io/library/php:8.3.37-fpm-trixie@sha256:a216054d3de38bc1e45704ef75402a6c43b659ef84f6adc0fa494b2233c195e0" },
-      { branch = "8.4", base = "docker.io/library/php:8.4.28-fpm-trixie@sha256:9185c66c60705ef5775fc2f9f92bcda1a3645b3d195abaccecc37485c28eded8" },
-      { branch = "8.5", base = "docker.io/library/php:8.5.13-fpm-trixie@sha256:52ba6f178d0a08f348578b03595661b7ff13defafacf4c823d045f2ecba8db8f" },
+      { branch = "8.3", base = "docker.io/library/php:8.3.37-fpm-trixie@sha256:f4156d29d5d5926242b563ae311a493b2718154d3030335564a3078638a9793c" },
+      { branch = "8.4", base = "docker.io/library/php:8.4.28-fpm-trixie@sha256:89598ce2b089ebe8dd3772f7188a2d47300145fbcea6578de2db96c8e8f026bb" },
+      { branch = "8.5", base = "docker.io/library/php:8.5.13-fpm-trixie@sha256:d553ecd923f2c205b416b0823015d9dc1553ac6f45cc9eda534eccb5fa7fd1d9" },
     ]
   }
   target   = "builder"

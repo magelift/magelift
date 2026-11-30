@@ -72,7 +72,7 @@ func TestDockerComposerPreflight(t *testing.T) {
 		t.Fatal(err)
 	}
 	sourceVersion, err := detectComposer(context.Background(), source, "linux/amd64", "/usr/bin/composer")
-	if err != nil || sourceVersion != "2.11.2" {
+	if err != nil || sourceVersion != "2.11.3" {
 		t.Fatalf("source Composer %s: %v", sourceVersion, err)
 	}
 	customDir := t.TempDir()
@@ -103,7 +103,7 @@ func TestDockerComposerPreflight(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got != "2.11.2" || !composerVersionMatches("2.10+", got) || composerVersionMatches("2.10", got) {
+	if got != "2.11.3" || !composerVersionMatches("2.10+", got) || composerVersionMatches("2.10", got) {
 		t.Fatalf("unexpected builder Composer %q", got)
 	}
 	if err := checkComposerAdvisories(context.Background(), &http.Client{Timeout: 15 * time.Second}, "https://api.osv.dev/v1/query", got, os.Stderr); err != nil {

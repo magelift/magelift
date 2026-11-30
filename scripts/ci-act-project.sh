@@ -19,7 +19,7 @@ cd "$tmp"
 git init -q -b main
 # This workflow consists solely of shell steps. The PHP runner also verifies
 # that project evaluation works without any host PHP installation or cloud CLI.
-runner=${MAGELIFT_ACT_PHP_IMAGE:-docker.io/library/php:8.5.13-fpm-trixie@sha256:52ba6f178d0a08f348578b03595661b7ff13defafacf4c823d045f2ecba8db8f}
+runner=${MAGELIFT_ACT_PHP_IMAGE:-docker.io/library/php:8.5.13-fpm-trixie@sha256:d553ecd923f2c205b416b0823015d9dc1553ac6f45cc9eda534eccb5fa7fd1d9}
 act workflow_dispatch -W workflow.yml -j project --bind --pull=false --container-daemon-socket - --container-options "--user $(id -u):$(id -g)" -P "ubuntu-latest=$runner"
 registry_id=$(docker run -d --name "$name" -p 127.0.0.1::5000 docker.io/library/registry:3.1.2@sha256:82f6ff4a7f982960c8aa51617fea3aabc485df6e55cce80d22deb1de36f1bc3c)
 address=$(docker port "$registry_id" 5000/tcp)

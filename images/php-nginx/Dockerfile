@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1.29.0@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
-ARG PHP_BASE=docker.io/library/php:8.5.13-fpm-trixie@sha256:52ba6f178d0a08f348578b03595661b7ff13defafacf4c823d045f2ecba8db8f
-ARG COMPOSER_BASE=docker.io/library/composer:2.11.2@sha256:0c8e663f14c94d07b3c45b175c51f5a14718508f21fe4dd7e54f09488dd0ed71
-ARG NGINX_BASE=docker.io/library/nginx:1.30.7-trixie@sha256:7fad6c0dff97965adbddf28027d934b111fc0221a554315dc274712f3fba24d3
+ARG PHP_BASE=docker.io/library/php:8.5.13-fpm-trixie@sha256:d553ecd923f2c205b416b0823015d9dc1553ac6f45cc9eda534eccb5fa7fd1d9
+ARG COMPOSER_BASE=docker.io/library/composer:2.11.3@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365
+ARG NGINX_BASE=docker.io/library/nginx:1.30.8-trixie@sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9
 ARG APCU_VERSION=5.1.28
 ARG REDIS_VERSION=6.3.0
 FROM ${COMPOSER_BASE} AS composer
@@ -60,7 +60,7 @@ ARG NGINX_BASE
 
 LABEL io.magelift.php.branch="${PHP_BRANCH}" \
       io.magelift.php.base="${PHP_BASE}" \
-      io.magelift.nginx.version="1.30.7" \
+      io.magelift.nginx.version="1.30.8" \
       io.magelift.web-runtime="php-nginx" \
       io.magelift.base.family="debian-trixie"
 

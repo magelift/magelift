@@ -405,10 +405,10 @@ jobs:
           test "$(docker run --rm "$image" id -u)" = 10001
           test "$(docker run --rm "$image" php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;')" = "$PHP_BRANCH"
           test "$(docker image inspect "$image" --format '{{ index .Config.Labels "io.magelift.php.branch" }}')" = "$PHP_BRANCH"
-          test "$(docker image inspect "$image" --format '{{ index .Config.Labels "io.magelift.nginx.version" }}')" = "1.30.7"
+          test "$(docker image inspect "$image" --format '{{ index .Config.Labels "io.magelift.nginx.version" }}')" = "1.30.8"
           test "$(docker image inspect "$image" --format '{{ index .Config.Labels "io.magelift.web-runtime" }}')" = "php-nginx"
           docker run --rm "$image" php-fpm --test
-          test "$(docker run --rm --entrypoint nginx "$image" -v 2>&1)" = "nginx version: nginx/1.30.7"
+          test "$(docker run --rm --entrypoint nginx "$image" -v 2>&1)" = "nginx version: nginx/1.30.8"
           docker run --rm --entrypoint nginx "$image" -t -c /etc/nginx/nginx.conf
           ./scripts/nginx-media-deny-test.sh
           docker run --rm --read-only --tmpfs /tmp:uid=10001,gid=10001 "$image" php -r 'file_put_contents(sys_get_temp_dir() . "/probe", "ok");'

@@ -20,7 +20,7 @@ docker network create "$network" >/dev/null
 
 # Start nginx with the health short-circuit already in place. Avoid `nginx -s reload`
 # (alpine images often have no /run/nginx.pid yet, so reload fails on CI).
-docker run -d --name "$backend" --network "$network" docker.io/library/nginx:1.27-alpine \
+docker run -d --name "$backend" --network "$network" docker.io/library/nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3 \
 	sh -c 'printf "server { listen 80; location = /health { default_type text/plain; return 200 \"OK\\n\"; } location / { return 404; } }\n" > /etc/nginx/conf.d/default.conf && exec nginx -g "daemon off;"' >/dev/null
 
 # Read-only root + executable VSM tmpfs (ECS sidecar contract).
