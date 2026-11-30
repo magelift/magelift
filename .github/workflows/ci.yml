@@ -347,7 +347,6 @@ jobs:
     needs: changes
     if: needs.changes.outputs.php == 'true'
     runs-on: ubuntu-latest
-    continue-on-error: ${{ matrix.php-version == '8.6' }}
     strategy:
       fail-fast: false
       matrix:

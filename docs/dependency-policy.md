@@ -5,7 +5,7 @@ Use the newest stable release that works on the oldest runtime MageLift supports
 | Component | Where to update it | What to check |
 | --- | --- | --- |
 | Go and Pulumi | Root, SDK and provider modules, plus `go.work` | Run `make test-fast`. Check new major module paths separately. For provider upgrades, inspect Pulumi resource graphs and any changes to resource names, defaults or replacement behavior. |
-| PHP build library | `build/composer.json` and `build/composer.lock` | Resolve against the PHP 8.3 platform in the manifest. Run PHPUnit, PHPStan and Psalm with `make php-test`. The optional PHP 8.6 CI job tests the build library. Magento runtime recipes cover PHP 8.3 through 8.5. |
+| PHP build library | `build/composer.json` and `build/composer.lock` | Resolve against the PHP 8.3 platform in the manifest. Run PHPUnit, PHPStan and Psalm with `make php-test`. The PHP CI matrix also tests the build library on PHP 8.6. Magento runtime recipes cover PHP 8.3 through 8.5. |
 | CLI config decoding | Go modules and the PHP project evaluator | Check strict decoding, environment inheritance and where each resolved setting came from. The YAML decoder also reads vendor migration inputs. |
 | Website and docs | `website/package.json`, its npm lockfile and `docs/requirements.txt` | Run `npm ci` and `npm run build:site` in `website/`. The build includes the strict MkDocs check. |
 | Containers and emulators | Dockerfile, Bake and Compose image references | Use a published image digest for each supported architecture. Build the affected recipe and run the corresponding runtime or Floci tests. |
