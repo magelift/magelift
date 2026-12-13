@@ -11,6 +11,6 @@
   },
   "dependencies": {
     "astro": "7.4.13",
-    "motion": "^14.14.0"
+    "motion": "^15.0.1"
   }
 }
