@@ -10,7 +10,7 @@
     "build:site": "bash ./scripts/build-site.sh"
   },
   "dependencies": {
-    "astro": "7.4.13",
+    "astro": "7.4.14",
     "motion": "^14.14.0"
   }
 }
