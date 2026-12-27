@@ -181,7 +181,7 @@ jobs:
             go-mod-${{ runner.os }}-${{ hashFiles('go.sum', 'sdk/go.sum', 'providers/**/go.sum', 'go.work.sum') }}-
       - uses: ./.github/actions/go-memlimit
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           # Pin the binary to keep local and CI lint checks consistent.
           version: v2.15.0
@@ -264,7 +264,7 @@ jobs:
       - run: GOWORK=off go mod tidy && git diff --exit-code -- go.mod go.sum
         working-directory: sdk
       - name: golangci-lint (SDK module)
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           version: v2.15.0
           args: ./...
@@ -315,7 +315,7 @@ jobs:
           PROVIDER_ID: ${{ matrix.provider }}
         run: go test ./tests/distribution -run "^TestProviderBuildsOutsideWorkspace$/^${PROVIDER_ID}$" -count=1
       - name: golangci-lint (provider module)
-        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           version: v2.15.0
           args: ./...
@@ -359,7 +359,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php-version }}
           coverage: none
